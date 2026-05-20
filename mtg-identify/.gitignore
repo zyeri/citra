@@ -1,0 +1,6 @@
+mtg_identify.egg-info/
+data/
+*.egg-info/
+__pycache__/
+*.pyc
+.env

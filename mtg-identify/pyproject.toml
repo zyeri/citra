@@ -1,0 +1,57 @@
+[build-system]
+requires = ["setuptools>=42"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "mtg-identify"
+version = "0.1.0"
+requires-python = ">=3.11"
+dependencies = [
+    # Server
+    "fastapi>=0.111",
+    "uvicorn[standard]>=0.29",
+    "python-multipart>=0.0.9",
+    "pydantic>=2.7",
+    "pydantic-settings>=2.3",
+
+    # DB
+    "aiosqlite>=0.20",
+
+    # Image processing
+    "opencv-python-headless>=4.9",
+    "Pillow>=10.3",
+    "imagehash>=4.3",
+
+    # ML / Search
+    "onnxruntime>=1.18",
+    "faiss-cpu>=1.8",
+    "numpy>=1.26",
+
+    # OCR
+    "easyocr>=1.7",
+
+    # HTTP + async IO
+    "httpx[http2]>=0.27",
+    "aiofiles>=23.2",
+
+    # Scheduler
+    "apscheduler>=3.10",
+
+    # Fuzzy matching
+    "rapidfuzz>=3.9",
+]
+
+[project.optional-dependencies]
+finetune = [
+    "torch>=2.3",
+    "transformers>=4.41",
+    "optimum[onnxruntime]>=1.20",
+    "datasets>=2.19",
+    "albumentations>=1.4",
+]
+
+[project.scripts]
+mtg-identify = "app.main:main"
+
+[tool.setuptools.packages.find]
+where = ["."]
